@@ -1,7 +1,29 @@
-# 从环境变量读取 Cookie，未设置时请将该值替换为你的 Cookie
-import os
+import json
+from pathlib import Path
 
-COOKIES = os.getenv("VIVO_COOKIES", "your_cookies_here")
+# 配置文件路径（不会提交真实 Cookie，请在本地创建 config.json）
+COOKIE_CONFIG_PATH = "config.json"
+
+
+def load_cookie_from_file(path: str = COOKIE_CONFIG_PATH) -> str:
+    """从配置文件读取 Cookie。"""
+    config_path = Path(path)
+
+    if not config_path.exists():
+        raise RuntimeError(
+            f"未找到配置文件: {config_path}。请先复制 config.example.json 并命名为 config.json，"
+            "然后填入你的 Cookie。"
+        )
+
+    with config_path.open("r", encoding="utf-8-sig") as f:
+        content = json.load(f)
+
+    cookie = str(content.get("cookie", "")).strip()
+    if not cookie:
+        raise RuntimeError(f"配置文件 {config_path} 中缺少 cookie 字段。")
+
+    return cookie
+
 
 # 公共请求头 无需修改
 COMMON_HEADERS = {

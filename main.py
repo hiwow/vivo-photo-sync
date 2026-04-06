@@ -1,8 +1,7 @@
 import httpx
 import asyncio
-from config import COOKIES, COMMON_HEADERS
+from config import COMMON_HEADERS, load_cookie_from_file
 import os
-import json
 from typing import List, Dict, Any
 
 
@@ -65,13 +64,21 @@ class CookieCache:
 cookie_cache = CookieCache()
 
 
+_cookie_value = None
+
+
 def get_cookie() -> str:
     """获取当前可用 Cookie。未配置时给出明确提示。"""
-    if not COOKIES or COOKIES == "your_cookies_here":
+    global _cookie_value
+
+    if _cookie_value is None:
+        _cookie_value = load_cookie_from_file()
+
+    if not _cookie_value or _cookie_value == "your_cookie_here":
         raise RuntimeError(
-            "请先设置 COOKIES（config.py 中填写你的 Cookie，或设置环境变量 VIVO_COOKIES）。"
+            "请先在 config.json 中配置有效的 cookie（参考 config.example.json）。"
         )
-    return COOKIES
+    return _cookie_value
 
 
 # Header缓存

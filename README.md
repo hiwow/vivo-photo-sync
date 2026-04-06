@@ -66,25 +66,28 @@ poetry shell
 6. 在“网络”选项卡中，找到 Fetch/XHR 请求： `metaListByDir.do` 。
 7. 点击该请求并查看请求头。
 8. 找到并复制请求头中完整的的 `Cookie` 部分。
-9. 将复制的 Cookie 粘贴到项目根目录的 `config.py` 文件中：
-
-    ```python
-    # config.py
-    COOKIES = "your_cookies_here"  # 将此处替换为您复制的 Cookie
-    ```
-
-   或者通过环境变量注入：
+9. 将复制的 Cookie 粘贴到配置文件：
 
    ```bash
    # Windows
-   set VIVO_COOKIES="your_cookies_here"
+   copy config.example.json config.json
    ```
+
+   然后编辑 `config.json`：
+
+   ```json
+   {
+     "cookie": "your_cookie_here"
+   }
+   ```
+
+   将 `your_cookie_here` 替换为你的完整 Cookie。
 
 通过这些步骤，您将能够成功获取并配置所需的 Cookie，以便使用 Vivo 云盘下载工具。
 
 ## 🚀 使用方法
 
-1. 配置好 `config.py` 后，直接运行：
+1. 配置好 `config.json` 后，直接运行：
 
 ```bash
 python main.py
