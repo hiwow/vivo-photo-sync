@@ -2,6 +2,9 @@
 
 一个基于 Python 的异步 Vivo 云盘（Vivo 云服务）文件下载工具，支持自动创建目录和递归下载整个目录中的文件。
 
+> ⚠️ 本仓库为 **vivo-disk-download** 的衍生实现，不是 fork 仓库。
+> 源起项目： https://github.com/hiwow/vivo-disk-download
+
 ## ✨ 功能特性
 
 - 🚀 异步并发下载，提升下载效率
