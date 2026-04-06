@@ -1,7 +1,8 @@
 import httpx
 import asyncio
-from config import COMMON_HEADERS, load_cookie_from_file
+import json
 import os
+from pathlib import Path
 from typing import List, Dict, Any
 
 
@@ -41,6 +42,54 @@ class HTTPClientManager:
 http_client_manager = HTTPClientManager()
 
 
+CONFIG_PATH = "config.json"
+
+
+def _load_config(path: str = CONFIG_PATH) -> dict:
+    """从 JSON 配置文件读取运行配置。"""
+    config_path = Path(path)
+    if not config_path.exists():
+        raise RuntimeError(
+            f"未找到配置文件: {config_path}。请先复制 config.example.json 并命名为 config.json 后再运行。"
+        )
+
+    with config_path.open("r", encoding="utf-8-sig") as f:
+        content = json.load(f)
+
+    if not isinstance(content, dict):
+        raise RuntimeError(f"配置文件格式错误：{config_path} 必须是 JSON 对象。")
+
+    return content
+
+
+_app_config = None
+
+
+def _get_app_config() -> dict:
+    global _app_config
+    if _app_config is None:
+        _app_config = _load_config()
+    return _app_config
+
+
+COMMON_HEADERS_DEFAULT = {
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh-HK;q=0.9,zh;q=0.8,en-US;q=0.7,en;q=0.6",
+    "Connection": "keep-alive",
+    "Cookie": "{cookie}",
+    "Origin": "https://yun.vivo.com.cn",
+    "Referer": "https://yun.vivo.com.cn/",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-site",
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "sec-ch-ua": "Google Chrome;v=131, Chromium;v=131, Not_A Brand;v=24",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "macOS",
+    "x-yun-csrftoken": "{csrftoken}",
+}
+
+
 # Cookie解析缓存
 class CookieCache:
     def __init__(self):
@@ -72,7 +121,8 @@ def get_cookie() -> str:
     global _cookie_value
 
     if _cookie_value is None:
-        _cookie_value = load_cookie_from_file()
+        config = _get_app_config()
+        _cookie_value = str(config.get("cookie", "")).strip()
 
     if not _cookie_value or _cookie_value == "your_cookie_here":
         raise RuntimeError(
@@ -207,7 +257,11 @@ def extract_openid_from_cookie(cookie: str) -> str:
 
 def get_headers(variables: dict = None) -> dict:
     """构建请求头，支持变量替换"""
-    headers = COMMON_HEADERS.copy()
+    app_config = _get_app_config()
+    file_headers = app_config.get("common_headers")
+    headers = COMMON_HEADERS_DEFAULT.copy()
+    if isinstance(file_headers, dict):
+        headers.update(file_headers)
 
     if variables is None:
         variables = {}

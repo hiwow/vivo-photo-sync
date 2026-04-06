@@ -24,33 +24,21 @@ cd vivo-disk-download
 2. 安装依赖：
 
 ```bash
-pip install httpx
+pip install -r requirements.txt
 ```
 
-### 方式二：使用 Poetry（推荐）
+### 方式二：使用 Poetry（可选）
 
-1. 克隆仓库：
-
-```bash
-git clone https://github.com/hiwow/vivo-disk-download.git
-cd vivo-disk-download
-```
-
-2. 安装 Poetry（如果尚未安装）：
+1. 安装 Poetry（如果尚未安装）：
 
 ```bash
 curl -sSL https://install.python-poetry.org | python3 -
 ```
 
-3. 使用 Poetry 安装依赖：
+2. 安装依赖并激活环境：
 
 ```bash
 poetry install
-```
-
-4. 激活虚拟环境：
-
-```bash
 poetry shell
 ```
 
@@ -75,13 +63,29 @@ poetry shell
 
    然后编辑 `config.json`：
 
-   ```json
-   {
-     "cookie": "your_cookie_here"
-   }
-   ```
+    ```json
+    {
+      "cookie": "your_cookie_here",
+      "common_headers": {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "zh-CN,zh-HK;q=0.9,zh;q=0.8,en-US;q=0.7,en;q=0.6",
+        "Connection": "keep-alive",
+        "Cookie": "{cookie}",
+        "Origin": "https://yun.vivo.com.cn",
+        "Referer": "https://yun.vivo.com.cn/",
+        "Sec-Fetch-Dest": "empty",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Site": "same-site",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "sec-ch-ua": "Google Chrome;v=131, Chromium;v=131, Not_A Brand;v=24",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "macOS",
+        "x-yun-csrftoken": "{csrftoken}"
+      }
+    }
+    ```
 
-   将 `your_cookie_here` 替换为你的完整 Cookie。
+    将 `your_cookie_here` 替换为你的完整 Cookie。
 
 通过这些步骤，您将能够成功获取并配置所需的 Cookie，以便使用 Vivo 云盘下载工具。
 
