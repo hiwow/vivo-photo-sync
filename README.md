@@ -12,7 +12,7 @@
 
 ## 📦 安装
 
-### 方式一：使用 pip
+### 安装与运行
 
 1. 克隆仓库：
 
@@ -25,21 +25,6 @@ cd vivo-disk-download
 
 ```bash
 pip install -r requirements.txt
-```
-
-### 方式二：使用 Poetry（可选）
-
-1. 安装 Poetry（如果尚未安装）：
-
-```bash
-curl -sSL https://install.python-poetry.org | python3 -
-```
-
-2. 安装依赖并激活环境：
-
-```bash
-poetry install
-poetry shell
 ```
 
 ## 🚀 获取 Cookie
