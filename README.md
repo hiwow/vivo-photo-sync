@@ -83,10 +83,26 @@ python main.py
 ```
 
 2. 程序会自动：
-   - 获取 STS 令牌
-   - 遍历并显示目录结构
-   - 开始并发下载文件
-   - 保持原始目录结构存储到 `download` 文件夹
+    - 获取 STS 令牌
+    - 遍历并显示目录结构
+    - 开始并发下载文件
+    - 保持原始目录结构存储到 `download` 文件夹
+
+## 🧪 快速验证配置
+
+在不发起真实下载的情况下，先确认配置文件被正确读取：
+
+```bash
+python -c "import main; h = main.get_headers(); print('cookie:', h['Cookie'][:20] + '...'); print('x-yun-csrftoken:', h['x-yun-csrftoken'])"
+```
+
+命令应输出 `cookie` 和 `x-yun-csrftoken`，若未配置会直接报错提示请先编辑 `config.json`。
+
+```bash
+python -c "import main; print(main.get_cookie())"
+```
+
+用于检查 `cookie` 字段是否可被成功读取。
 
 ## ⚡️ 自定义配置
 
