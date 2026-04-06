@@ -1,5 +1,7 @@
-# 填写你的Cookie，获取方式见README.md
-COOKIES = "填写你的Cookie"
+# 从环境变量读取 Cookie，未设置时请将该值替换为你的 Cookie
+import os
+
+COOKIES = os.getenv("VIVO_COOKIES", "your_cookies_here")
 
 # 公共请求头 无需修改
 COMMON_HEADERS = {
@@ -16,5 +18,5 @@ COMMON_HEADERS = {
     "sec-ch-ua": "Google Chrome;v=131, Chromium;v=131, Not_A Brand;v=24",
     "sec-ch-ua-mobile": "?0",
     "sec-ch-ua-platform": "macOS",
-    "x-yun-csrftoken": "{csrftoken}"
+    "x-yun-csrftoken": "{csrftoken}",
 }

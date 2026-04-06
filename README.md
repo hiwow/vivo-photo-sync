@@ -17,7 +17,7 @@
 1. 克隆仓库：
 
 ```bash
-git clone https://github.com/fxaxg/vivo-disk-download.git
+git clone https://github.com/hiwow/vivo-disk-download.git
 cd vivo-disk-download
 ```
 
@@ -32,7 +32,7 @@ pip install httpx
 1. 克隆仓库：
 
 ```bash
-git clone https://github.com/fxaxg/vivo-disk-download.git
+git clone https://github.com/hiwow/vivo-disk-download.git
 cd vivo-disk-download
 ```
 
@@ -68,9 +68,16 @@ poetry shell
 8. 找到并复制请求头中完整的的 `Cookie` 部分。
 9. 将复制的 Cookie 粘贴到项目根目录的 `config.py` 文件中：
 
-   ```python
-   # config.py
-   COOKIES = "your_cookies_here"  # 将此处替换为您复制的 Cookie
+    ```python
+    # config.py
+    COOKIES = "your_cookies_here"  # 将此处替换为您复制的 Cookie
+    ```
+
+   或者通过环境变量注入：
+
+   ```bash
+   # Windows
+   set VIVO_COOKIES="your_cookies_here"
    ```
 
 通过这些步骤，您将能够成功获取并配置所需的 Cookie，以便使用 Vivo 云盘下载工具。
